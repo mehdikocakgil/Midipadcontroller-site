@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizlilik Politikası — MIDIPad Controller</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c12;
+    --surface: #13131e;
+    --border: #1e1e2e;
+    --accent: #4a9eff;
+    --accent2: #7c5cfc;
+    --text: #e2e2f0;
+    --muted: #666680;
+    --pass: #34c759;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 32px 96px;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 72px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--pass);
+    background: rgba(52,199,89,0.12);
+    border: 1px solid rgba(52,199,89,0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 56px;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-meta span {
+    display: inline-block;
+    margin-right: 20px;
+  }
+
+  /* Summary cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .summary-card .icon { font-size: 24px; margin-bottom: 8px; }
+  .summary-card .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pass);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .summary-card .desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  p {
+    color: #a0a0b8;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Highlight box */
+  .highlight {
+    background: rgba(74,158,255,0.07);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15px;
+    color: #b0c8f0;
+    font-weight: 400;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #a0a0b8;
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td:first-child { color: var(--text); font-weight: 500; }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .tag-no   { background: rgba(52,199,89,0.12);  color: #34c759; }
+  .tag-yes  { background: rgba(255,149,0,0.12);  color: #ff9500; }
+  .tag-icloud { background: rgba(74,158,255,0.12); color: #4a9eff; }
+
+  /* Contact card */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .contact-avatar {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .contact-info .name { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .contact-info .email { font-size: 14px; color: var(--accent); }
+  .contact-info .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .left { font-size: 13px; color: var(--muted); }
+  footer .right { font-size: 12px; color: #3a3a50; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 40px 20px 64px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    nav { margin-bottom: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="nav-icon">🎹</div>
+    <div class="nav-name">MIDIPad Controller</div>
+    <div class="nav-badge">✓ Gizlilik Odaklı</div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-label">Yasal Belge</div>
+    <h1>Gizlilik<br><em>Politikası</em></h1>
+    <div class="hero-meta">
+      <span>📅 Son güncelleme: Mayıs 2026</span>
+      <span>🌍 Türkçe & İngilizce</span>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="icon">🔒</div>
+      <div class="label">Veri Toplanmaz</div>
+      <div class="desc">Kişisel bilginiz 3. taraflara gönderilmez</div>
+    </div>
+    <div class="summary-card">
+      <div class="icon">📡</div>
+      <div class="label">Reklam Yok</div>
+      <div class="desc">İzleme veya reklam SDK'sı kullanılmaz</div>
+    </div>
+    <div class="summary-card">
+      <div class="icon">☁️</div>
+      <div class="label">Sadece iCloud</div>
+      <div class="desc">Preset'leriniz yalnızca kendi hesabınızda</div>
+    </div>
+  </div>
+
+  <!-- 1. Genel -->
+  <section>
+    <div class="section-num">01 — Giriş</div>
+    <h2>Bu Politika Hakkında</h2>
+    <p>
+      <strong>MIDIPad Controller</strong> ("Uygulama"), MIDI klavyelerinizi iPad üzerinden kontrol etmenizi sağlayan bir müzik yardımcı programıdır. Bu Gizlilik Politikası, uygulamanın hangi verilere eriştiğini, bu verilerin nasıl kullanıldığını ve sizin haklarınızı açıklar.
+    </p>
+    <div class="highlight">
+      Kısa özet: Uygulama sizden hiçbir kişisel veri toplamaz. Hiçbir sunucuya veri göndermez. Tüm veriler cihazınızda veya kendi iCloud hesabınızda saklanır.
+    </div>
+  </section>
+
+  <!-- 2. Toplanan veriler -->
+  <section>
+    <div class="section-num">02 — Veri Toplama</div>
+    <h2>Hangi Veriler İşlenir?</h2>
+    <p>Uygulama yalnızca işlevsellik için gereken minimum veriye erişir:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Veri Türü</th>
+          <th>Amaç</th>
+          <th>3. Tarafa Gönderim</th>
+          <th>Saklama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MIDI cihaz adı</td>
+          <td>Bağlı klavyeyi tanımlamak</td>
+          <td><span class="tag tag-no">YOK</span></td>
+          <td>Yalnızca RAM</td>
+        </tr>
+        <tr>
+          <td>Bluetooth cihaz adı</td>
+          <td>BT MIDI eşleştirme</td>
+          <td><span class="tag tag-no">YOK</span></td>
+          <td>Yalnızca RAM</td>
+        </tr>
+        <tr>
+          <td>Preset ayarları</td>
+          <td>Kullanıcı tercihlerini kaydetmek</td>
+          <td><span class="tag tag-icloud">Sadece iCloud*</span></td>
+          <td>UserDefaults + iCloud</td>
+        </tr>
+        <tr>
+          <td>SysEx mesajları</td>
+          <td>Özel MIDI komutları</td>
+          <td><span class="tag tag-no">YOK</span></td>
+          <td>UserDefaults</td>
+        </tr>
+        <tr>
+          <td>Kullanım istatistikleri</td>
+          <td>—</td>
+          <td><span class="tag tag-no">TOPLANMAZ</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Konum verisi</td>
+          <td>—</td>
+          <td><span class="tag tag-no">TOPLANMAZ</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Kimlik / e-posta</td>
+          <td>—</td>
+          <td><span class="tag tag-no">TOPLANMAZ</span></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13px; color:#555;">
+      * iCloud senkronizasyonu yalnızca kullanıcının kendi Apple ID hesabına bağlı private CloudKit veritabanını kullanır. Geliştiricinin bu verilere erişimi yoktur.
+    </p>
+  </section>
+
+  <!-- 3. İzinler -->
+  <section>
+    <div class="section-num">03 — Sistem İzinleri</div>
+    <h2>Uygulama Hangi İzinleri İster?</h2>
+    <p>Uygulama aşağıdaki sistem izinlerini kullanır:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>İzin</th><th>Neden Gerekli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🔵 Bluetooth</td>
+          <td>Bluetooth MIDI klavyelerine bağlanmak için. Konum tespiti veya izleme amacıyla kullanılmaz.</td>
+        </tr>
+        <tr>
+          <td>🌐 Yerel Ağ</td>
+          <td>Aynı Wi-Fi ağındaki MIDI cihazlarına bağlanmak için (RTP-MIDI). İnternet erişimi gerekmez.</td>
+        </tr>
+        <tr>
+          <td>☁️ iCloud</td>
+          <td>Preset'lerinizi kendi iCloud hesabınızda senkronize etmek için. Devre dışı bırakılabilir.</td>
+        </tr>
+        <tr>
+          <td>🎵 Arka Plan Ses</td>
+          <td>Uygulama arka planda açıkken MIDI mesajları almaya devam edebilmek için.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. Üçüncü taraf -->
+  <section>
+    <div class="section-num">04 — Üçüncü Taraflar</div>
+    <h2>Üçüncü Taraf SDK Kullanımı</h2>
+    <p>
+      Uygulama <strong>hiçbir üçüncü taraf analitik, reklam veya izleme SDK'sı</strong> içermez. Yalnızca Apple'ın yerleşik framework'leri kullanılır:
+    </p>
+    <div class="highlight">
+      CoreMIDI · CoreBluetooth · SwiftUI · CloudKit (Apple Private DB) · UserDefaults<br>
+      <span style="font-size:12px; color:#666; margin-top:8px; display:block;">Bu framework'lerin gizlilik uygulamaları Apple'ın kendi gizlilik politikasına tabidir: <a href="https://www.apple.com/legal/privacy" style="color:#4a9eff;">apple.com/legal/privacy</a></span>
+    </div>
+  </section>
+
+  <!-- 5. Çocuklar -->
+  <section>
+    <div class="section-num">05 — Çocukların Gizliliği</div>
+    <h2>13 Yaş Altı Kullanıcılar</h2>
+    <p>
+      Uygulama bilerek 13 yaş altı kullanıcılardan veri toplamaz. Kişisel veri toplanmadığından bu konuda ek bir risk bulunmamaktadır. Uygulama App Store'da 4+ yaş sınırıyla yayınlanmaktadır.
+    </p>
+  </section>
+
+  <!-- 6. Haklarınız -->
+  <section>
+    <div class="section-num">06 — Haklarınız</div>
+    <h2>Verileriniz Üzerindeki Kontrolünüz</h2>
+    <p>Uygulama sunucu tarafında herhangi bir kullanıcı verisi saklamadığından:</p>
+    <p>
+      • <strong>Preset silme:</strong> Uygulama içinde istediğiniz zaman silebilirsiniz.<br>
+      • <strong>iCloud silme:</strong> iOS Ayarlar → [Adınız] → iCloud → Depolamayı Yönet → MIDIPad Controller.<br>
+      • <strong>Yerel veri silme:</strong> Uygulamayı cihazdan sildiğinizde tüm yerel veriler otomatik silinir.
+    </p>
+  </section>
+
+  <!-- 7. Değişiklikler -->
+  <section>
+    <div class="section-num">07 — Güncellemeler</div>
+    <h2>Politika Değişiklikleri</h2>
+    <p>
+      Bu politikada değişiklik yapılması halinde bu sayfa güncellenecek ve uygulama içinde bildirim yapılacaktır. Önemli değişiklikler için "Son güncelleme" tarihi revize edilecektir.
+    </p>
+  </section>
+
+  <!-- İletişim -->
+  <section>
+    <div class="section-num">08 — İletişim</div>
+    <h2>Sorularınız İçin</h2>
+    <p>Gizlilik politikasıyla ilgili sorularınız için:</p>
+    <div class="contact-card">
+      <div class="contact-avatar">🎹</div>
+      <div class="contact-info">
+        <div class="name">MIDIPad Controller Destek</div>
+        <div class="email">support@midipadcontroller.com</div>
+        <div class="note">Yanıt süresi: 2 iş günü içinde</div>
+      </div>
+    </div>
+  </section>
+
+  <hr style="border:none; border-top:1px solid #1a1a28; margin: 48px 0 32px;">
+
+  <!-- English Version -->
+  <section>
+    <div class="section-num" style="color:#666;">ENGLISH VERSION</div>
+    <h2 style="font-size:20px; color:#888;">Privacy Policy (English)</h2>
+    <p style="font-size:14px;">
+      <strong style="color:#aaa;">MIDIPad Controller</strong> does not collect, store, or share any personal data. The app uses Bluetooth and local network access solely to connect to MIDI devices. User presets are stored locally on your device and optionally synced to your private iCloud account — the developer has no access to this data. No third-party analytics, advertising, or tracking SDKs are used. For questions, contact: <a href="mailto:support@midipadcontroller.com" style="color:#4a9eff;">support@midipadcontroller.com</a>
+    </p>
+  </section>
+
+  <footer>
+    <div class="left">© 2026 MIDIPad Controller. Tüm hakları saklıdır.</div>
+    <div class="right">Apple App Store Uyumlu · GDPR & KVKK</div>
+  </footer>
+
+</div>
+</body>
+</html>
